@@ -1,132 +1,209 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEOWARD – Tower Defense × Ego-Shooter für Meta Quest</title>
-<meta name="description" content="NEOWARD – Tower Defense und Ego-Shooter für Meta Quest 3 und 3S. Baue Türme, nimm das Gewehr in die Hand und verteidige die Zuflucht.">
+<title>NEOWARD: tower defense for Meta Quest 3</title>
+<meta name="description" content="Tower defense for Meta Quest 3 and 3S. You stand inside the level, build towers next to the track and do some of the shooting yourself. 20 missions, six towers, four bosses.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NEOWARD – Tower Defense × Ego-Shooter">
-<meta property="og:description" content="Für Meta Quest 3 · 3S. Jetzt im Meta Horizon Store.">
+<meta property="og:url" content="https://neoward.github.io/">
+<meta property="og:title" content="NEOWARD: tower defense for Meta Quest 3">
+<meta property="og:description" content="You stand inside the level, build towers next to the track and do some of the shooting yourself. 20 missions, six towers, four bosses. For Meta Quest 3 and 3S.">
 <meta property="og:image" content="https://neoward.github.io/img/og.jpg">
-<meta name="theme-color" content="#0a0f1e">
-<link rel="icon" href="img/gizmo_icon.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060a11">
+<link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="fonts/oxanium.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=812">
 <script src="email.js" defer></script>
-<script src="gizmo.js" defer></script>
-<script src="fx.js" defer></script>
+<script src="js/sprache.js" defer></script>
+<script src="js/seite.js" defer></script>
+<script src="js/discs.js" defer></script>
+<script src="js/bahn.js" defer></script>
+<script src="js/rund_daten.js" defer></script>
+<script src="js/rund.js" defer></script>
+<script src="js/ton_daten.js" defer></script>
+<script src="js/ton.js" defer></script>
+<script src="js/buehne_daten.js" defer></script>
+<script src="js/takt.js" defer></script>
+<script src="js/boss_daten.js" defer></script>
+<script src="js/boss.js" defer></script>
 </head>
-<body class="home">
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="progress" aria-hidden="true"></div>
-<div class="reticle" aria-hidden="true"></div>
-<header class="top">
-  <a class="brand" href="#top"><img src="img/logo.png" alt="NEOWARD" width="1400" height="207"></a>
-  <nav><a href="#trailer">Trailer</a><a href="#spiel">Spiel</a><a href="#welten">Welten</a><a href="#bilder">Bilder</a><a href="#kontakt">Kontakt</a></nav>
+<body>
+<a class="sprung" href="#inhalt" data-t="sprung">Skip to content</a>
+
+<header class="kopf" id="kopf">
+  <a class="marke" href="#start" aria-label="NEOWARD"><img src="img/logo.png" alt="" width="700" height="104"></a>
+  <nav aria-label="NEOWARD">
+    <a href="#trailer" data-t="nav_trailer">Trailer</a>
+    <a href="#welten" data-t="nav_welten">Worlds</a>
+    <a href="#takt" data-t="nav_takt">Towers</a>
+    <a href="#bosse" data-t="nav_bosse">Bosses</a>
+    <a href="#bilder" data-t="nav_bilder">Pictures</a>
+  </nav>
+  <label class="wahl"><span class="nur-vorlesen" data-t="sprache">Language</span>
+    <select id="sprache">
+      <option value="en">EN</option>
+      <option value="de">DE</option>
+      <option value="fr">FR</option>
+      <option value="es">ES</option>
+    </select></label>
+  <a class="knopf klein" href="https://www.meta.com/experiences/neoward/1416411451551655/" target="_blank" rel="noopener" data-t="store_kurz">Get the game</a>
 </header>
 
-<section class="hero" id="top">
-  <picture class="hero-art" data-parallax="0.3">
-    <source media="(max-width: 700px)" srcset="img/banner_hoch.jpg">
-    <img src="img/banner.jpg" alt="NEOWARD: Türme am Weg, das Gegner-Tor und Gizmo" width="2400" height="720">
-  </picture>
-  <div class="sweep" aria-hidden="true"></div>
-  <div class="hero-in">
-    <p class="kicker">Tower Defense × Ego-Shooter</p>
-    <p class="tag">Verteidige die Zuflucht. Baue Türme, nimm das Gewehr in die Hand und halte vier Welten aus Licht und
-    Stahl gegen Schwärme korrumpierter Drohnen.</p>
-    <p class="tag en">Defend the haven. Build towers, take up your rifle and hold four worlds of light and steel against
-    swarms of corrupted drones.</p>
-    <div class="badges"><span class="badge">Meta Quest 3 · 3S</span><span class="badge">English · Deutsch · Français · Español</span><a class="badge hot" href="https://www.meta.com/de-de/experiences/neoward/1416411451551655/" target="_blank" rel="noopener">Jetzt im Meta Horizon Store · Out now</a></div>
-    <a class="down" href="#spiel" aria-label="Weiter"><span></span></a>
+<section class="held" id="start">
+  <div class="held-bild" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="img/held_hoch.jpg">
+      <img src="img/held.jpg" alt="" width="2400" height="1350" fetchpriority="high">
+    </picture>
+    <video id="held-film" muted loop playsinline preload="none" data-src="video/held.mp4"></video>
+  </div>
+  <div class="held-text">
+    <img class="wortmarke" src="img/logo.png" alt="NEOWARD" width="1400" height="207">
+    <h1 data-t="h1">Life-size tower defense</h1>
+    <p data-t="held">You stand inside the level, build towers next to the track and do some of the shooting yourself. 20 missions, six towers, four bosses.</p>
+    <div class="knoepfe">
+      <a class="knopf" href="https://www.meta.com/experiences/neoward/1416411451551655/" target="_blank" rel="noopener" data-t="store">View in the store</a>
+      <a class="knopf still" href="#trailer" id="trailer-los" data-t="trailer_an">Watch the trailer</a>
+    </div>
+    <p class="fuer" data-t="fuer">For Meta Quest 3 and 3S</p>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="run">
-  <span>Tower Defense</span><span>Ego-Shooter</span><span>Lebensgroß in VR</span><span>Vier Welten</span><span>Fünf Bosse</span><span>Sechs Türme</span><span>Verteidige die Zuflucht</span><span>Defend the haven</span>
-  <span>Tower Defense</span><span>Ego-Shooter</span><span>Lebensgroß in VR</span><span>Vier Welten</span><span>Fünf Bosse</span><span>Sechs Türme</span><span>Verteidige die Zuflucht</span><span>Defend the haven</span>
-</div></div>
+<main id="inhalt">
+  <div id="kulisse" aria-hidden="true"></div>
+  <canvas id="bahn" aria-hidden="true"></canvas>
 
-<main>
-  <section class="stats block">
-    <div><b data-n="4">4</b><span>Welten · Worlds</span></div>
-    <div><b data-n="20">20</b><span>Missionen · Missions</span></div>
-    <div><b data-n="6">6</b><span>Türme · Towers</span></div>
-    <div><b data-n="5">5</b><span>Bosse · Bosses</span></div>
-  </section>
-
-  <section class="block" id="trailer" data-gizmo="Der Trailer. Ich bin auch drin! · Watch the trailer.">
-    <h2><span>▶</span>Trailer</h2>
-    <div class="video"><video controls playsinline preload="none" poster="img/trailer_poster.jpg" width="1280" height="720">
-      <source src="video/neoward_trailer.mp4" type="video/mp4">
-      <a href="video/neoward_trailer.mp4">Trailer ansehen / Watch the trailer</a>
-    </video></div>
-    <p class="buyrow"><a class="buy" href="https://www.meta.com/de-de/experiences/neoward/1416411451551655/" target="_blank" rel="noopener">Im Store ansehen · Get it on Meta Quest</a></p>
-  </section>
-
-  <section class="block" id="spiel" data-gizmo="Ich bin Gizmo, deine Begleiterin. Du baust, ich funke! · I'm Gizmo, your companion.">
-    <h2><span>01</span>Bauen und selbst kämpfen</h2>
-    <p class="lead">Du stehst in Lebensgröße auf deiner Plattform mitten im Geschehen. Setz Türme an den Weg, rüste sie
-    auf – und greif selbst zum Gewehr, wenn die Welle zu dicht wird.</p>
-    <p class="lead en">You stand life-size on your platform in the middle of the action. Place towers along the path,
-    upgrade them – and grab your rifle when the wave gets too thick.</p>
-    <div class="feats">
-      <figure class="feat tilt"><img src="img/s1.jpg" alt="Blick aus den Augen mit Gewehr" loading="lazy" width="1600" height="900"><figcaption><b>Gewehr in der Hand</b>Zielen, markieren, kritisch treffen. <i>Rifle in hand.</i></figcaption></figure>
-      <figure class="feat tilt"><img src="img/s2.jpg" alt="Übersicht: Türme an den Bahnen gegen eine Welle" loading="lazy" width="1600" height="900"><figcaption><b>Sechs Türme</b>Gatling, Kryo, Plasma, Tesla, Railgun, Raketen. <i>Six towers.</i></figcaption></figure>
-      <figure class="feat tilt"><img src="img/s3.jpg" alt="Sichelwächter Kael, der Boss der zweiten Welt" loading="lazy" width="1600" height="900"><figcaption><b>Bosse</b>Jede Welt endet mit einem Wächter. <i>A boss guards every world.</i></figcaption></figure>
+  <section class="film" id="trailer" data-stadt="2">
+    <h2 class="nur-vorlesen" data-t="nav_trailer">Trailer</h2>
+    <div class="film-rahmen">
+      <video id="trailer-film" playsinline preload="none" poster="img/trailer.jpg" width="1920" height="1080" controls>
+        <source src="video/neoward_trailer.mp4" type="video/mp4">
+      </video>
+      <button type="button" id="trailer-knopf" hidden><span class="spiel" aria-hidden="true"></span><span data-t="trailer_an">Watch the trailer</span></button>
     </div>
   </section>
 
-  <section class="wave" aria-label="Die Welle">
-    <div class="wave-art" data-parallax="-0.12"><img src="img/s4.jpg" alt="Blick vom Standplatz in eine dichte Welle" loading="lazy" width="1600" height="900"></div>
-    <div class="wave-in">
-      <p class="kicker">Welle 10 von 10 · Final wave</p>
-      <p class="big">Halte die <em>Linie</em>.</p>
-      <p class="lead">Wenn die Türme nicht mehr reichen, entscheidet dein Abzug.<br><span class="muted">When the towers aren't enough, your trigger decides.</span></p>
+  <section class="rund" id="welten" aria-labelledby="h-welten">
+    <div class="rund-fenster" id="rund" tabindex="0" role="application" data-t-label="rund_hilfe" aria-label="Panorama from the game. Drag or use the arrow keys to look around.">
+      <img id="rund-bild" src="img/rund_1.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <canvas id="rund-glas" aria-hidden="true"></canvas>
+      <img id="rund-gewehr" class="gewehr" alt="">
+    </div>
+    <div class="rund-text">
+      <h2 id="h-welten" data-t="welten_h">Four worlds</h2>
+      <p data-t="welten_p">This is the view from your platform. Drag the picture to look around.</p>
+    </div>
+    <div class="welten" role="tablist" aria-labelledby="h-welten">
+      <button type="button" role="tab" aria-selected="true" data-welt="1" style="--w:#33697f"><b data-t="w1">Horizon</b><span data-t="w1_p">Missions 1 to 5. You learn to build and shoot here, and the first boss is waiting at the end.</span></button>
+      <button type="button" role="tab" aria-selected="false" data-welt="2" style="--w:#2650a8"><b data-t="w2">Nexus</b><span data-t="w2_p">Missions 6 to 10. The tracks run on top of each other and usually end in two different places.</span></button>
+      <button type="button" role="tab" aria-selected="false" data-welt="3" style="--w:#5c38aa"><b data-t="w3">Abyss</b><span data-t="w3_p">Missions 11 to 15. The tracks run along the walls or drop straight down.</span></button>
+      <button type="button" role="tab" aria-selected="false" data-welt="4" style="--w:#a83a24"><b data-t="w4">Zenith</b><span data-t="w4_p">Missions 16 to 20. The tracks flip upside down and pass over your head.</span></button>
     </div>
   </section>
 
-  <section class="block" id="welten" data-gizmo="Vier Welten, zwanzig Missionen. Je tiefer wir gehen, desto dunkler wird es … · Four worlds, twenty missions.">
-    <h2><span>02</span>Vier Welten</h2>
-    <p class="lead">Zwanzig Missionen auf schwebenden Brücken über dem All. Je tiefer du vordringst, desto dunkler werden
-    die Welten – und desto dichter drängt die Korruption heran.</p>
-    <p class="lead en">Twenty missions on floating bridges above the void. The deeper you go, the darker the worlds become
-    – and the closer the corruption presses in.</p>
-    <div class="worlds">
-      <div class="world tilt" style="--w:#8eeaff;--k:.34"><b>I</b><span>Lichtfeld · Light Field</span></div>
-      <div class="world tilt" style="--w:#3fd0f5;--k:.24"><b>II</b><span>Sturmzone · Storm Zone</span></div>
-      <div class="world tilt" style="--w:#1aa6d6;--k:.14"><b>III</b><span>Zerfall · Decay</span></div>
-      <div class="world tilt" style="--w:#22d8ff;--k:.05"><b>IV</b><span>Korrumpierter Kern · Corrupted Core</span></div>
+  <section class="takt" id="takt" data-stadt="1" aria-labelledby="h-takt">
+    <div class="spalte">
+      <h2 id="h-takt" data-t="takt_h">The towers shoot to the music</h2>
+      <p class="vor" data-t="takt_p">There is always music playing in the game, and the towers fire on the beat. You can try it here: turn the sound on and switch on a few towers. Bright squares are shots. With four towers you hear the whole song. Click the discs to shoot them yourself.</p>
+    </div>
+    <div class="buehne" id="buehne">
+      <canvas id="buehne-bild" width="1260" height="600" role="img" data-t-label="buehne_bild" aria-label="A level from the game. Discs fly along the track, towers on both sides shoot at them."></canvas>
+      <button type="button" class="ton-knopf" id="ton" aria-pressed="false"><span class="welle" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="ton_an">Turn sound on</span></button>
+    </div>
+    <div class="pult-kasten">
+    <div class="pult" id="pult"></div>
+    <p class="pult-tipp" data-t="pult_tipp">Click the squares to change the rhythm.</p>
+    <div class="pult-fuss">
+      <label><span data-t="musik_laut">Music volume</span><input type="range" id="laut" min="0" max="100" step="5" value="85"></label>
+      <label><span data-t="musik">Song</span>
+        <select id="musik">
+          <option value="0" data-t="w1">Horizon</option>
+          <option value="1" data-t="w2">Nexus</option>
+          <option value="2" data-t="w3">Abyss</option>
+          <option value="3" data-t="w4">Zenith</option>
+        </select></label>
+      <button type="button" class="leise-knopf" id="pult-neu" data-t="pult_neu">Reset</button>
+    </div>
     </div>
   </section>
 
-  <section class="block" id="bilder" data-gizmo="Bilder direkt aus dem Spiel. Sieht gut aus, oder? · Straight from the game.">
-    <h2><span>03</span>Bilder</h2>
-    <div class="gallery">
-      <a class="shot" href="img/s4.jpg" target="_blank" rel="noopener"><img src="img/s4.jpg" alt="Hand am Gewehr, Blick vom Standplatz in eine dichte Welle" loading="lazy" width="1600" height="900"></a>
-      <a class="shot" href="img/s5.jpg" target="_blank" rel="noopener"><img src="img/s5.jpg" alt="Gegner vor dem Wabentor der Zuflucht" loading="lazy" width="1600" height="900"></a>
-      <a class="shot" href="img/s6.jpg" target="_blank" rel="noopener"><img src="img/s6.jpg" alt="Wege und Türme in Welt I, hinten Gegner-Tor und Zuflucht" loading="lazy" width="1600" height="900"></a>
-      <a class="shot" href="img/s7.jpg" target="_blank" rel="noopener"><img src="img/s7.jpg" alt="Levelauswahl: das Relaisnetz" loading="lazy" width="1600" height="900"></a>
+  <section class="kampf" id="kampf" data-stadt="4" aria-labelledby="h-kampf">
+    <div class="kampf-text">
+      <h2 id="h-kampf" data-t="kampf_h">You shoot too</h2>
+      <p data-t="kampf_p">You stand right next to the track. You start with a pistol, the rifle and the grenade launcher come later. Your towers can handle most of the normal enemies. Go for the leaders instead, the ones with the white ring. If you take one down, its group slows down for a moment.</p>
+      <h3 data-t="k1">Overcharge towers</h3>
+      <p data-t="k1_p">Shoot one of your own towers for about a second. For the next six seconds it fires faster and does more damage.</p>
+      <h3 data-t="k2">Combos</h3>
+      <p data-t="k2_p">Lots of kills in quick succession count as a combo and give you extra essence. You use that to keep building.</p>
+      <h3 data-t="k3">Build from above</h3>
+      <p data-t="k3_p">If you can’t see enough from down there, switch to the view from above and build from there.</p>
+    </div>
+    <figure class="kampf-bild"><img src="img/s_glut.jpg" data-t-alt="alt_glut" alt="View over the rifle onto a crowded track in World IV" width="1600" height="900" loading="lazy"></figure>
+  </section>
+
+  <section class="fallen" data-stadt="3" aria-labelledby="h-fallen">
+    <div class="spalte">
+      <h2 id="h-fallen" data-t="fallen_h">Three traps for the track</h2>
+    </div>
+    <div class="fallen-reihe">
+      <article><img src="img/falle_laserfence.webp" alt="" width="640" height="478" loading="lazy"><h3 data-t="f1">Laser Fence</h3><p data-t="f1_p">Damages and slows down everything that flies through.</p></article>
+      <article><img src="img/falle_pushplate.webp" alt="" width="640" height="338" loading="lazy"><h3 data-t="f2">Push Plate</h3><p data-t="f2_p">Throws enemies back. You can also set it off with a shot.</p></article>
+      <article><img src="img/falle_pulsemine.webp" alt="" width="640" height="389" loading="lazy"><h3 data-t="f3">Pulse Mine</h3><p data-t="f3_p">Explodes when enemies fly over it. If you set it off yourself with a shot, it does 50% more damage.</p></article>
     </div>
   </section>
 
-  <section class="block" id="kontakt" data-gizmo="Jetzt im Meta Horizon Store. Ich warte schon auf dich! · Out now!">
-    <div class="cta">
-      <img src="img/logo.png" alt="NEOWARD" width="1400" height="207">
-      <p>Jetzt im Meta Horizon Store für Meta Quest 3 und 3S.<br><span class="muted">Out now in the Meta Horizon Store.</span></p>
-      <p><a class="buy" href="https://www.meta.com/de-de/experiences/neoward/1416411451551655/" target="_blank" rel="noopener">Im Store ansehen · Get it on Meta Quest</a></p>
-      <p class="muted small">Kontakt / Contact: <span class="em" data-u="htar.nosreg" data-d="moc.em">gerson.rath [at] me [punkt] com</span></p>
+  <section class="bosse" id="bosse" aria-labelledby="h-bosse">
+    <canvas id="boss" aria-hidden="true"></canvas>
+    <div class="bosse-text">
+      <h2 id="h-bosse" data-t="boss_h">Four bosses</h2>
+      <p data-t="boss_p">A boss is made up of more than a hundred discs flying around a core. Shoot a hole in the swarm, then aim for the core. You can try it here.</p>
+      <p class="boss-stand" id="boss-stand" aria-live="polite"></p>
     </div>
   </section>
 
-  <footer><img class="studio" src="img/racmoon_studio.svg" alt="racmoon studio" width="72" height="54"><span>© 2026 Racmoon Studio</span><a href="datenschutz.html">Datenschutz / Privacy</a><a href="impressum.html">Impressum / Imprint</a></footer>
+  <section class="bilder" id="bilder" data-stadt="2" aria-labelledby="h-bilder">
+    <div class="spalte zeile">
+      <h2 id="h-bilder" data-t="bilder_h">Screenshots</h2>
+      <div class="blaettern"><button type="button" id="b-links" data-t-label="zurueck" aria-label="Back"></button><button type="button" id="b-rechts" data-t-label="weiter" aria-label="Next"></button></div>
+    </div>
+    <div class="rolle" id="rolle" tabindex="0" role="region" aria-labelledby="h-bilder"></div>
+  </section>
+
+  <section class="fakten" id="fakten" data-stadt="1" aria-labelledby="h-fakten">
+    <div class="fakten-text">
+      <h2 id="h-fakten" data-t="fakten_h">What you get</h2>
+      <dl>
+        <div><dt data-t="a1">Campaign</dt><dd data-t="a1_p">20 missions in four worlds</dd></div>
+        <div><dt data-t="a2">Towers</dt><dd data-t="a2_p">Gatling, Cryo Blaster, Plasma Launcher, Tesla Coil, Railgun and Rocket Launcher. Fully upgraded, each one gets one of two specializations.</dd></div>
+        <div><dt data-t="a3">Upgrades</dt><dd data-t="a3_p">Skill trees for towers, traps and weapons. During missions you also pick cards with bonuses.</dd></div>
+        <div><dt data-t="a4">Endless mode</dt><dd data-t="a4_p">A separate map with three gates, unlocked after mission 10</dd></div>
+        <div><dt data-t="a5">Languages</dt><dd data-t="a5_p">Text in English, German, French and Spanish, voices in English and German</dd></div>
+        <div><dt data-t="a6">Headset</dt><dd data-t="a6_p">Meta Quest 3 and 3S, played standing up</dd></div>
+      </dl>
+    </div>
+    <div class="ende">
+      <img src="img/lichtturm.jpg" data-t-alt="alt_turm" alt="The light tower at the end of the track. Each ring is one life." width="900" height="1200" loading="lazy">
+      <div class="ende-text">
+        <h2 data-t="ende_h">Available on the Meta Horizon Store</h2>
+        <p data-t="ende_p">For Meta Quest 3 and 3S.</p>
+        <a class="knopf" href="https://www.meta.com/experiences/neoward/1416411451551655/" target="_blank" rel="noopener" data-t="store">View in the store</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<aside class="gizmo" aria-hidden="true">
-  <div class="bubble" id="gizmo-say"></div>
-  <img src="img/gizmo.png" alt="" width="356" height="358">
-</aside>
-<div class="lightbox" hidden><img alt=""></div>
+<footer class="fuss">
+  <img src="img/racmoon_studio.svg" alt="Racmoon Studio" width="72" height="54">
+  <p>© 2026 Racmoon Studio</p>
+  <p><span data-t="kontakt">Contact</span>: <span class="em" data-u="htar.nosreg" data-d="moc.em">gerson.rath [at] me [punkt] com</span></p>
+  <p><a href="datenschutz.html" data-t="datenschutz">Privacy</a><a href="impressum.html" data-t="impressum">Imprint</a></p>
+</footer>
+
+<dialog class="gross" id="gross"><img alt=""><button type="button" id="gross-zu" data-t-label="zu" aria-label="Close"></button></dialog>
 </body>
 </html>
