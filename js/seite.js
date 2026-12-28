@@ -36,7 +36,7 @@
   }
 
   // Bilderrolle: natives seitliches Rollen mit Einrasten, zwei Knöpfe zum Blättern, Klick öffnet groß
-  var BILDER = ['glut', 'reihe', 'fall', 'flut', 'boss', 'steil', 'falle', 'kugel', 'rampe', 'turm', 'licht'];
+  var BILDER = ['glut', 'visier', 'reihe', 'fall', 'flut', 'boss', 'steil', 'falle', 'kugel', 'rampe', 'turm', 'licht'];
   var rolle = document.getElementById('rolle'), gross = document.getElementById('gross');
   if (!rolle || !gross) return;
   var grossBild = gross.querySelector('img');

@@ -1,10 +1,11 @@
-// Der Boss als Schwarm: mehr als hundert Discs bilden eine große Form um den Kern. Wer klickt oder hält, schießt ein Loch
+// Der Boss als Schwarm: 64 bis 136 Discs bilden eine große Form um den Kern. Wer klickt oder hält, schießt ein Loch
 // hinein und trifft dann den weißen Ring. Figuren und Kerne kommen aus dem Spiel (boss_daten.js, tools/dev/web_figures.gd).
 (function () {
   var NW = window.NW, B = window.NW_BOSS, D = NW.discs, bild = document.getElementById('boss'), stand = document.getElementById('boss-stand');
   if (!bild || !B) return;
   var c = bild.getContext('2d', { alpha: false }), ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FOLGE = [
+    { k: 'puls', welt: 1, art: 1, r: 0.5, grund: [6, 26, 32] },
     { k: 'vey', welt: 1, art: 1, r: 0.62, grund: [6, 26, 32] },
     { k: 'kael', welt: 2, art: 2, r: 0.66, grund: [6, 13, 34] },
     { k: 'orun', welt: 3, art: 0, r: 0.6, grund: [14, 8, 34] },
@@ -28,7 +29,7 @@
   function sage() {
     if (!boss) return;
     var n = NW.t(boss.f.k);
-    stand.textContent = besiegt >= 4 && boss.tot ? NW.t('boss_alle') : boss.tot ? n + ' ' + NW.t('boss_tot') : n + '\n' + NW.t('boss_von').replace('{n}', nr + 1) + (letzter ? '' : ' · ' + NW.t('boss_los'));
+    stand.textContent = besiegt >= FOLGE.length && boss.tot ? NW.t('boss_alle') : boss.tot ? n + ' ' + NW.t('boss_tot') : n + '\n' + NW.t('boss_von').replace('{n}', nr + 1) + (letzter ? '' : ' · ' + NW.t('boss_los'));
   }
   document.addEventListener('sprache', sage);
 
@@ -110,7 +111,7 @@
     c.globalAlpha = 1;
     fest = fest.filter(function (s2) { return splitter(s2, jetzt); });
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.setTransform(1, 0, 0, 1, 0, 0);
-    if (b.tot && tot > 2.2) { nr = (nr + 1) % 4; if (!nr) besiegt = 0; neu(nr); }
+    if (b.tot && tot > 2.2) { nr = (nr + 1) % FOLGE.length; if (!nr) besiegt = 0; neu(nr); }
   }
   function splitter(s, jetzt) {
     var t = jetzt - s.t, u = t / s.d;

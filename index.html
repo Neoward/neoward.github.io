@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEOWARD: tower defense for Meta Quest 3</title>
-<meta name="description" content="Tower defense for Meta Quest 3 and 3S. You stand inside the level, build towers next to the track and do some of the shooting yourself. 20 missions, six towers, four bosses.">
+<meta name="description" content="Tower defense for Meta Quest 3 and 3S. You stand inside the level, build towers next to the track and do some of the shooting yourself. 20 missions, six towers, five bosses.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neoward.github.io/">
 <meta property="og:title" content="NEOWARD: tower defense for Meta Quest 3">
-<meta property="og:description" content="You stand inside the level, build towers next to the track and do some of the shooting yourself. 20 missions, six towers, four bosses. For Meta Quest 3 and 3S.">
+<meta property="og:description" content="You stand inside the level, build towers next to the track and do some of the shooting yourself. 20 missions, six towers, five bosses. For Meta Quest 3 and 3S.">
 <meta property="og:image" content="https://neoward.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/oxanium.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=816">
+<link rel="stylesheet" href="style.css?v=817">
 <script src="email.js" defer></script>
 <script src="js/sprache.js" defer></script>
 <script src="js/seite.js" defer></script>
@@ -65,7 +65,7 @@
   <div class="held-text">
     <img class="wortmarke" src="img/logo.png" alt="NEOWARD" width="1400" height="207">
     <h1 data-t="h1">Life-size tower defense</h1>
-    <p data-t="held">You stand inside the level, build towers next to the track and do some of the shooting yourself. 20 missions, six towers, four bosses.</p>
+    <p data-t="held">You stand inside the level, build towers next to the track and do some of the shooting yourself. 20 missions, six towers, five bosses.</p>
     <div class="knoepfe">
       <a class="knopf" href="https://www.meta.com/experiences/neoward/1416411451551655/" target="_blank" rel="noopener" data-t="store">View in the store</a>
       <a class="knopf still" href="#trailer" id="trailer-los" data-t="trailer_an">Watch the trailer</a>
@@ -99,7 +99,7 @@
       <p data-t="welten_p">One moment from the game in each world. Drag the picture to look around.</p>
     </div>
     <div class="welten" role="tablist" aria-labelledby="h-welten">
-      <button type="button" role="tab" aria-selected="true" data-welt="1" style="--w:#33697f"><b data-t="w1">Horizon</b><span data-t="w1_p">Missions 1 to 5. You learn to build and shoot here, and the first boss is waiting at the end.</span></button>
+      <button type="button" role="tab" aria-selected="true" data-welt="1" style="--w:#33697f"><b data-t="w1">Horizon</b><span data-t="w1_p">Missions 1 to 5. You learn to build and shoot here. The first boss comes in mission 3.</span></button>
       <button type="button" role="tab" aria-selected="false" data-welt="2" style="--w:#2650a8"><b data-t="w2">Nexus</b><span data-t="w2_p">Missions 6 to 10. The tracks run on top of each other and usually end in two different places.</span></button>
       <button type="button" role="tab" aria-selected="false" data-welt="3" style="--w:#5c38aa"><b data-t="w3">Abyss</b><span data-t="w3_p">Missions 11 to 15. The tracks run along the walls or drop straight down.</span></button>
       <button type="button" role="tab" aria-selected="false" data-welt="4" style="--w:#a83a24"><b data-t="w4">Zenith</b><span data-t="w4_p">Missions 16 to 20. The tracks flip upside down and pass over your head.</span></button>
@@ -160,8 +160,8 @@
   <section class="bosse" id="bosse" aria-labelledby="h-bosse">
     <canvas id="boss" aria-hidden="true"></canvas>
     <div class="bosse-text">
-      <h2 id="h-bosse" data-t="boss_h">Four bosses</h2>
-      <p data-t="boss_p">A boss is made up of more than a hundred discs flying around a core. Shoot a hole in the swarm, then aim for the core. You can try it here.</p>
+      <h2 id="h-bosse" data-t="boss_h">Five bosses</h2>
+      <p data-t="boss_p">A boss is made up of 64 to 136 discs flying around a core. Shoot a hole in the swarm, then aim for the core. You can try it here.</p>
       <p class="boss-stand" id="boss-stand" aria-live="polite"></p>
     </div>
   </section>
@@ -183,7 +183,7 @@
         <div><dt data-t="a3">Upgrades</dt><dd data-t="a3_p">A skill tree for every tower and every trap. Some skills get stronger when two towers work together.</dd></div>
         <div><dt data-t="a4">Scoring</dt><dd data-t="a4_p">Points, a best score and up to three stars for every mission</dd></div>
         <div><dt data-t="a5">Languages</dt><dd data-t="a5_p">Text in English, German, French and Spanish, voices in English and German</dd></div>
-        <div><dt data-t="a6">Headset</dt><dd data-t="a6_p">Meta Quest 3 and 3S, played standing up</dd></div>
+        <div><dt data-t="a6">Headset</dt><dd data-t="a6_p">Meta Quest 3 and 3S, with Touch controllers</dd></div>
       </dl>
     </div>
     <div class="ende">
@@ -200,6 +200,7 @@
 <footer class="fuss">
   <img src="img/racmoon_studio.svg" alt="Racmoon Studio" width="72" height="54">
   <p>© 2026 Racmoon Studio</p>
+  <p data-t="solo">NEOWARD is made by a solo developer. Questions, bugs and requests are welcome.</p>
   <p><span data-t="kontakt">Contact</span>: <span class="em" data-u="htar.nosreg" data-d="moc.em">gerson.rath [at] me [punkt] com</span></p>
   <p><a href="datenschutz.html" data-t="datenschutz">Privacy</a><a href="impressum.html" data-t="impressum">Imprint</a></p>
 </footer>
