@@ -79,6 +79,13 @@ select:hover { box-shadow: inset 0 0 0 1px var(--kante-hell); }
 .held p { margin-top: 14px; font-size: clamp(17px, 1.35vw, 19px); max-width: 34em; color: #d5e4ee; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .held .fuer { margin-top: 18px; font-size: 15px; color: var(--leise); }
+/* Hochformat (Handy, Tablet hochkant): Film in den oberen zwei Dritteln, damit Schwarm und Gewehr über dem Text stehen */
+@media (max-aspect-ratio: 4/5) {
+  .held-bild { height: 70svh; }
+  .held-bild img, .held-bild video { object-position: 40% 40%; }
+  .held::after { background: linear-gradient(to top, #04070c 30.5%, rgba(4, 7, 12, 0) 60%); }
+  .held-text::before { content: ""; position: absolute; z-index: -1; inset: 46px 0 0; background: linear-gradient(to top, #04070c 40%, rgba(4, 7, 12, .74) 76%, rgba(4, 7, 12, 0)); }
+}
 
 /* Lichtbahn: eine Leinwand über dem Fenster, hinter allem Text */
 main { position: relative; overflow: clip; }
@@ -119,7 +126,7 @@ main > section { position: relative; z-index: 1; }
 .rund-fenster .gewehr { inset: 0 auto auto 0; width: 0; height: 0; max-width: none; pointer-events: none; transform-origin: 70% 100%; will-change: transform; display: none; }
 .rund-fenster.mit-gewehr .gewehr { display: block; }
 .rund-text { position: absolute; left: 0; top: 0; right: 0; padding: clamp(28px, 5vw, 64px) var(--rand) 90px; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(6, 10, 17, .86), rgba(6, 10, 17, .5) 46%, rgba(6, 10, 17, 0)); }
+  background: linear-gradient(to bottom, rgba(6, 10, 17, .88), rgba(6, 10, 17, .68) 54%, rgba(6, 10, 17, 0)); }
 .rund-text p { margin-top: 12px; max-width: 36em; color: #d5e4ee; }
 .welten { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--nacht); }
 .welten button { position: relative; text-align: left; border: 0; background: none; padding: 26px clamp(16px, 2.2vw, 36px) 34px; color: var(--leise); display: grid; align-content: start; gap: 8px;
@@ -259,8 +266,6 @@ main > section { position: relative; z-index: 1; }
   body { font-size: 16.5px; }
   .kopf { gap: 8px; }
   .kopf .knopf.klein { padding-inline: 14px; }
-  .held-bild img, .held-bild video { object-position: 50% 30%; }
-  .held::after { background: linear-gradient(to top, rgba(6, 10, 17, .97) 0, rgba(6, 10, 17, .78) 40%, rgba(6, 10, 17, 0) 72%); }
   .knoepfe .knopf { flex: 1 1 100%; }
   .rund-fenster { height: 74svh; min-height: 420px; }
   .welten { grid-template-columns: 1fr; }

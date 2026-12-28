@@ -10,7 +10,7 @@
   var film = document.getElementById('held-film'), netz = navigator.connection || {};
   if (film && film.dataset.src && !ruhig && !netz.saveData && !/2g/.test(netz.effectiveType || '')) {
     addEventListener('load', function () {
-      film.src = film.dataset.src;
+      film.src = matchMedia('(max-aspect-ratio: 4/5)').matches && film.dataset.hoch || film.dataset.src;      // Hochformat: eigener Ausschnitt
       film.addEventListener('playing', function () { film.classList.add('an'); }, { once: true });
       film.load();
       new IntersectionObserver(function (e) {
@@ -36,7 +36,7 @@
   }
 
   // Bilderrolle: natives seitliches Rollen mit Einrasten, zwei Knöpfe zum Blättern, Klick öffnet groß
-  var BILDER = ['flut', 'reihe', 'falle', 'boss', 'glut', 'steil', 'kugel', 'rampe', 'turm', 'licht'];
+  var BILDER = ['glut', 'reihe', 'fall', 'flut', 'boss', 'steil', 'falle', 'kugel', 'rampe', 'turm', 'licht'];
   var rolle = document.getElementById('rolle'), gross = document.getElementById('gross');
   if (!rolle || !gross) return;
   var grossBild = gross.querySelector('img');

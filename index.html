@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/oxanium.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=812">
+<link rel="stylesheet" href="style.css?v=816">
 <script src="email.js" defer></script>
 <script src="js/sprache.js" defer></script>
 <script src="js/seite.js" defer></script>
@@ -58,9 +58,9 @@
   <div class="held-bild" aria-hidden="true">
     <picture>
       <source media="(max-aspect-ratio: 4/5)" srcset="img/held_hoch.jpg">
-      <img src="img/held.jpg" alt="" width="2400" height="1350" fetchpriority="high">
+      <img src="img/held.jpg" alt="" width="1920" height="1080" fetchpriority="high">
     </picture>
-    <video id="held-film" muted loop playsinline preload="none" data-src="video/held.mp4"></video>
+    <video id="held-film" muted loop playsinline preload="none" data-src="video/held.mp4" data-hoch="video/held_hoch.mp4"></video>
   </div>
   <div class="held-text">
     <img class="wortmarke" src="img/logo.png" alt="NEOWARD" width="1400" height="207">
@@ -96,7 +96,7 @@
     </div>
     <div class="rund-text">
       <h2 id="h-welten" data-t="welten_h">Four worlds</h2>
-      <p data-t="welten_p">This is the view from your platform. Drag the picture to look around.</p>
+      <p data-t="welten_p">One moment from the game in each world. Drag the picture to look around.</p>
     </div>
     <div class="welten" role="tablist" aria-labelledby="h-welten">
       <button type="button" role="tab" aria-selected="true" data-welt="1" style="--w:#33697f"><b data-t="w1">Horizon</b><span data-t="w1_p">Missions 1 to 5. You learn to build and shoot here, and the first boss is waiting at the end.</span></button>
@@ -180,8 +180,8 @@
       <dl>
         <div><dt data-t="a1">Campaign</dt><dd data-t="a1_p">20 missions in four worlds</dd></div>
         <div><dt data-t="a2">Towers</dt><dd data-t="a2_p">Gatling, Cryo Blaster, Plasma Launcher, Tesla Coil, Railgun and Rocket Launcher. Fully upgraded, each one gets one of two specializations.</dd></div>
-        <div><dt data-t="a3">Upgrades</dt><dd data-t="a3_p">Skill trees for towers, traps and weapons. During missions you also pick cards with bonuses.</dd></div>
-        <div><dt data-t="a4">Endless mode</dt><dd data-t="a4_p">A separate map with three gates, unlocked after mission 10</dd></div>
+        <div><dt data-t="a3">Upgrades</dt><dd data-t="a3_p">A skill tree for every tower and every trap. Some skills get stronger when two towers work together.</dd></div>
+        <div><dt data-t="a4">Scoring</dt><dd data-t="a4_p">Points, a best score and up to three stars for every mission</dd></div>
         <div><dt data-t="a5">Languages</dt><dd data-t="a5_p">Text in English, German, French and Spanish, voices in English and German</dd></div>
         <div><dt data-t="a6">Headset</dt><dd data-t="a6_p">Meta Quest 3 and 3S, played standing up</dd></div>
       </dl>
